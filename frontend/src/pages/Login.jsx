@@ -27,17 +27,29 @@ function Login() {
     setLoading(true);
     setMessage("");
 
+    // try {
+    //   const response = await fetch(
+    //     fetch(`${import.meta.env.VITE_API_URL}/api/auth/login`, 
+    //     {
+    //       method: "POST",
+    //       headers: {
+    //         "Content-Type": "application/json",
+    //       },
+    //       body: JSON.stringify(formData),
+    //     }
+    //     );
     try {
-      const response = await fetch(
-        "http://localhost:5000/api/auth/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
-        }
-      );
+  const response = await fetch(
+    `${import.meta.env.VITE_API_URL}/api/auth/login`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(formData),
+    }
+  );
+
 
       const data = await response.json();
 
@@ -45,7 +57,7 @@ function Login() {
         throw new Error(data.message || "Login failed");
       }
 
-      // AuthContext handles localStorage + user state
+      // Save user + token through AuthContext
       login(data.user, data.token);
 
       setMessage("Login successful! 🎉");
@@ -54,6 +66,7 @@ function Login() {
         navigate("/");
       }, 700);
     } catch (error) {
+      console.error("Login error:", error);
       setMessage(error.message);
     } finally {
       setLoading(false);

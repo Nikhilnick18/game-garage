@@ -40,7 +40,7 @@ export function WishlistProvider({ children }) {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/wishlist",
+      `${import.meta.env.VITE_API_URL}/api/wishlist`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -92,7 +92,7 @@ export function WishlistProvider({ children }) {
       if (exists) {
         // REMOVE
         const response = await fetch(
-          `http://localhost:5000/api/wishlist/${game.id}`,
+          `${import.meta.env.VITE_API_URL}/api/wishlist/${game.id}`,
           {
             method: "DELETE",
             headers: {
@@ -115,7 +115,7 @@ export function WishlistProvider({ children }) {
       } else {
         // ADD
         const response = await fetch(
-          "http://localhost:5000/api/wishlist",
+          `${import.meta.env.VITE_API_URL}/api/wishlist`,
           {
             method: "POST",
             headers: {

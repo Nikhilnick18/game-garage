@@ -39,9 +39,12 @@ function GameDetails() {
         setLoading(true);
         setError("");
 
-        const response = await fetch(
-          `http://localhost:5000/api/games/${id}`
-        );
+            const response = await fetch(
+  `${import.meta.env.VITE_API_URL}/api/games/${id}`
+);
+
+          
+        
 
         const data = await response.json();
 

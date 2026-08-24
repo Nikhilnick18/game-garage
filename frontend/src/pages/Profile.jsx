@@ -16,16 +16,17 @@ function Profile() {
         return;
       }
 
+
       try {
         const response = await fetch(
-          "http://localhost:5000/api/auth/profile",
+          `${import.meta.env.VITE_API_URL}/api/auth/profile`,
+
           {
             headers: {
               Authorization: `Bearer ${token}`,
             },
           }
         );
-
         const data = await response.json();
 
         if (!response.ok) {
